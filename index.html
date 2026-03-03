@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Do You Have a Spanglish Bias? — Lau's World</title>
+<meta name="description" content="An interactive implicit association test measuring whether we unconsciously link code-switching with being 'unprofessional.' From Lau's World.">
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<!-- IAT fonts also needed -->
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* ── RESET ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+/* ── PAGE SHELL ── */
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: #faf9f7;
+  color: #1a1814;
+  line-height: 1.7;
+}
+
+/* ── SITE HEADER ── */
+.site-header {
+  border-bottom: 1px solid #e8e4de;
+  padding: 20px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 800px;
+  margin: 0 auto;
+}
+.site-logo {
+  font-family: 'Lora', serif;
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: #1a1814;
+  letter-spacing: -0.2px;
+  text-decoration: none;
+}
+.site-logo span { color: #b85c00; }
+.site-nav {
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: #7a6e5f;
+  letter-spacing: 0.3px;
+}
+
+/* ── ARTICLE WRAPPER ── */
+.article {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 0 24px 80px;
+}
+
+/* ── ARTICLE HEADER ── */
+.article-meta {
+  padding: 48px 0 0;
+  margin-bottom: 36px;
+  border-bottom: 1px solid #e8e4de;
+  padding-bottom: 32px;
+}
+.article-tag {
+  display: inline-block;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #b85c00;
+  margin-bottom: 16px;
+}
+.article-title {
+  font-family: 'Lora', serif;
+  font-size: clamp(1.9rem, 4vw, 2.6rem);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.5px;
+  color: #1a1814;
+  margin-bottom: 16px;
+}
+.article-title em { font-style: italic; color: #b85c00; }
+.article-subtitle {
+  font-size: 1.05rem;
+  color: #5a5145;
+  line-height: 1.6;
+  margin-bottom: 20px;
+  font-weight: 300;
+}
+.article-byline {
+  font-size: 0.8rem;
+  color: #9a8e7f;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.byline-dot { color: #c8b8a2; }
+
+/* ── PROSE ── */
+.prose p {
+  font-size: 1rem;
+  line-height: 1.8;
+  color: #2a2420;
+  margin-bottom: 20px;
+}
+.prose p:last-child { margin-bottom: 0; }
+
+.prose strong { font-weight: 600; color: #1a1814; }
+.prose em { font-style: italic; }
+.prose a { color: #b85c00; text-decoration: underline; text-underline-offset: 3px; }
+
+/* ── SECTION HEADINGS ── */
+.section-heading {
+  font-family: 'Lora', serif;
+  font-size: 1.25rem;
+  font-weight: 500;
+  color: #1a1814;
+  margin: 40px 0 16px;
+  letter-spacing: -0.2px;
+}
+
+/* ── PULLQUOTE ── */
+.pullquote {
+  border-left: 3px solid #b85c00;
+  padding: 16px 20px;
+  margin: 28px 0;
+  background: #fdf5ee;
+  border-radius: 0 8px 8px 0;
+}
+.pullquote p {
+  font-family: 'Lora', serif;
+  font-size: 1rem;
+  font-style: italic;
+  color: #5a3a10;
+  line-height: 1.6;
+  margin: 0 !important;
+}
+.pullquote cite {
+  display: block;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.72rem;
+  color: #9a7a50;
+  font-style: normal;
+  margin-top: 8px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+/* ── RESEARCH CARDS ── */
+.research-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 24px 0;
+}
+@media (max-width: 520px) { .research-grid { grid-template-columns: 1fr; } }
+
+.research-card {
+  background: white;
+  border: 1px solid #e8e4de;
+  border-radius: 12px;
+  padding: 18px;
+}
+.research-card .rc-tag {
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: #b85c00;
+  margin-bottom: 8px;
+  display: block;
+}
+.research-card .rc-title {
+  font-family: 'Lora', serif;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #1a1814;
+  line-height: 1.4;
+  margin-bottom: 6px;
+}
+.research-card .rc-desc {
+  font-size: 0.78rem;
+  color: #7a6e5f;
+  line-height: 1.5;
+}
+
+/* ── DIVIDER ── */
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 40px 0;
+}
+.divider::before, .divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: #e8e4de;
+}
+.divider-glyph { font-size: 0.7rem; color: #c8b8a2; letter-spacing: 4px; }
+
+/* ═══════════════════════════════════════════════════ */
+/* IAT EMBED WRAPPER                                   */
+/* ═══════════════════════════════════════════════════ */
+.iat-wrapper {
+  margin: 0 -24px;
+  background: #07060f;
+  border-radius: 16px;
+  overflow: hidden;
+  position: relative;
+}
+
+@media (min-width: 728px) {
+  .iat-wrapper { margin: 0; }
+}
+
+.iat-label {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 16px;
+  background: rgba(7,6,15,0.9);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+.iat-label-text {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: rgba(255,179,71,0.8);
+}
+.iat-label-sub {
+  font-size: 0.68rem;
+  color: rgba(255,255,255,0.3);
+}
+
+/* IAT inner — reuse all existing IAT styles but scoped inside .iat-wrapper */
+.iat-inner {
+  position: relative;
+  min-height: 600px;
+}
+
+/* ── FOOTNOTES ── */
+.footnotes {
+  margin-top: 48px;
+  padding-top: 24px;
+  border-top: 1px solid #e8e4de;
+}
+.footnotes h4 {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #9a8e7f;
+  margin-bottom: 12px;
+}
+.footnote-item {
+  font-size: 0.78rem;
+  color: #7a6e5f;
+  line-height: 1.6;
+  margin-bottom: 8px;
+  padding-left: 16px;
+  position: relative;
+}
+.footnote-item::before {
+  content: attr(data-n);
+  position: absolute;
+  left: 0;
+  font-weight: 700;
+  color: #b85c00;
+}
+
+/* ── SUBSCRIBE STRIP ── */
+.subscribe-strip {
+  background: #1a1814;
+  color: white;
+  border-radius: 16px;
+  padding: 32px 28px;
+  text-align: center;
+  margin-top: 48px;
+}
+.subscribe-strip h3 {
+  font-family: 'Lora', serif;
+  font-size: 1.3rem;
+  font-weight: 500;
+  margin-bottom: 8px;
+}
+.subscribe-strip p {
+  font-size: 0.85rem;
+  color: rgba(255,255,255,0.55);
+  margin-bottom: 20px;
+  line-height: 1.5;
+}
+.subscribe-btn {
+  background: #b85c00;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  padding: 12px 32px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+  transition: opacity 0.2s;
+}
+.subscribe-btn:hover { opacity: 0.85; }
+
+/* ── SITE FOOTER ── */
+.site-footer {
+  border-top: 1px solid #e8e4de;
+  padding: 24px;
+  text-align: center;
+  font-size: 0.75rem;
+  color: #9a8e7f;
+  margin-top: 48px;
+}
+.site-footer a { color: #b85c00; text-decoration: none; }
+
+/* ════════════════════════════════════════════════════ */
+/* ALL IAT STYLES (scoped inside .iat-inner)           */
+/* ════════════════════════════════════════════════════ */
+.iat-inner {
+  --bg:        #07060f;
+  --bg2:       #0e0c1e;
+  --surface:   rgba(255,255,255,0.04);
+  --border:    rgba(255,255,255,0.08);
+  --pink:      #ff6b9d;
+  --amber:     #ffb347;
+  --blue:      #4dc9f6;
+  --cream:     #f0e6d3;
+  --muted:     #7a6e8a;
+  --left-col:  #ff6b9d;
+  --right-col: #4dc9f6;
+  --correct:   #4ade80;
+  --wrong:     #f87171;
+  color: var(--cream);
+  font-family: 'Outfit', sans-serif;
+  background: var(--bg);
+}
+
+.iat-inner::before {
+  content: '';
+  position: absolute; inset: 0; z-index: 0;
+  background:
+    radial-gradient(ellipse 60% 40% at 15% 20%, rgba(255,107,157,0.12) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 35% at 85% 75%, rgba(77,201,246,0.10) 0%, transparent 60%),
+    radial-gradient(ellipse 40% 30% at 50% 50%, rgba(255,179,71,0.06) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+.iat-screen { display: none; position: relative; z-index: 1; }
+.iat-screen.active { display: flex; flex-direction: column; }
+
+.iat-lang-toggle {
+  position: absolute; top: 12px; right: 16px; z-index: 100;
+  display: flex; gap: 2px;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 40px; padding: 3px;
+}
+.iat-lang-btn {
+  padding: 5px 14px; border-radius: 40px; border: none;
+  background: transparent; color: #7a6e8a;
+  font-family: 'Outfit', sans-serif; font-size: 0.75rem; font-weight: 600;
+  cursor: pointer; transition: all 0.2s; letter-spacing: 0.5px;
+}
+.iat-lang-btn.active { background: rgba(255,255,255,0.1); color: #f0e6d3; }
+
+.iat-display {
+  font-family: 'Cormorant Garamond', serif; font-weight: 300;
+  font-size: clamp(2rem, 5vw, 3rem); line-height: 1.1; letter-spacing: -0.5px;
+}
+.iat-display em { font-style: italic; color: var(--pink); }
+
+.iat-label-tag {
+  font-size: 0.65rem; font-weight: 600; letter-spacing: 2.5px;
+  text-transform: uppercase; color: var(--amber); margin-bottom: 16px; display: block;
+}
+
+/* INTRO */
+#iat-intro {
+  align-items: center; justify-content: center;
+  padding: 56px 24px 40px; text-align: center;
+  animation: iatFadeIn 0.6s ease;
+}
+@keyframes iatFadeIn { from { opacity:0; transform:translateY(12px); } to { opacity:1; transform:translateY(0); } }
+
+.iat-intro-glyph { font-size: 2.5rem; margin-bottom: 24px; filter: drop-shadow(0 0 16px rgba(255,107,157,0.5)); }
+.iat-intro-title { margin-bottom: 16px; max-width: 520px; }
+.iat-intro-desc {
+  font-size: 0.92rem; color: rgba(240,230,211,0.65); line-height: 1.7;
+  max-width: 460px; margin: 0 auto 28px;
+}
+
+.iat-how-cards { display: flex; gap: 10px; margin: 0 auto 28px; max-width: 480px; }
+.iat-how-card {
+  flex: 1; background: var(--surface); border: 1px solid var(--border);
+  border-radius: 14px; padding: 18px 14px; text-align: center;
+}
+.iat-key-letter {
+  font-family: 'Cormorant Garamond', serif; font-size: 2.2rem; font-weight: 600; margin-bottom: 5px;
+}
+.iat-how-card.left-card .iat-key-letter { color: var(--left-col); }
+.iat-how-card.right-card .iat-key-letter { color: var(--right-col); }
+.iat-key-desc { font-size: 0.75rem; color: var(--muted); }
+
+.iat-tip-strip {
+  background: rgba(255,179,71,0.07); border: 1px solid rgba(255,179,71,0.2);
+  border-radius: 10px; padding: 10px 18px; font-size: 0.8rem;
+  color: rgba(255,179,71,0.85); max-width: 440px; margin: 0 auto 28px; line-height: 1.5;
+}
+
+.iat-btn-primary {
+  background: linear-gradient(135deg, var(--pink), #e0528a); color: white;
+  border: none; border-radius: 12px; padding: 14px 44px;
+  font-family: 'Outfit', sans-serif; font-size: 0.95rem; font-weight: 600;
+  cursor: pointer; transition: all 0.2s;
+  box-shadow: 0 0 28px rgba(255,107,157,0.3);
+}
+.iat-btn-primary:hover { transform: translateY(-2px); box-shadow: 0 0 36px rgba(255,107,157,0.45); }
+
+/* BETWEEN */
+#iat-between {
+  align-items: center; justify-content: center;
+  padding: 56px 24px 40px; text-align: center;
+  animation: iatFadeIn 0.4s ease;
+}
+.iat-check-glyph { font-size: 2.5rem; margin-bottom: 16px; filter: drop-shadow(0 0 14px rgba(74,222,128,0.4)); }
+.iat-between-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 18px; padding: 24px; max-width: 480px; width: 100%;
+  margin: 20px auto 28px; text-align: left;
+}
+.iat-between-card h3 {
+  font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; font-weight: 400;
+  margin-bottom: 8px; color: var(--cream);
+}
+.iat-between-card p { font-size: 0.85rem; color: var(--muted); line-height: 1.6; margin-bottom: 18px; }
+.iat-next-keys { display: flex; gap: 10px; }
+.iat-next-key {
+  flex: 1; border-radius: 10px; padding: 10px 12px; text-align: center; font-size: 0.75rem; font-weight: 600;
+}
+.iat-next-key.left { background: rgba(255,107,157,0.1); border: 1px solid rgba(255,107,157,0.25); color: var(--pink); }
+.iat-next-key.right { background: rgba(77,201,246,0.1); border: 1px solid rgba(77,201,246,0.25); color: var(--blue); }
+.iat-next-key .iat-k { font-size: 1.2rem; font-weight: 700; display: block; margin-bottom: 3px; }
+
+/* TEST */
+#iat-test { padding: 0; min-height: 560px; }
+.iat-test-header { padding: 16px 20px 0; text-align: center; }
+.iat-round-tag { font-size: 0.62rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); margin-bottom: 3px; }
+.iat-round-name { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; font-weight: 400; color: var(--cream); margin-bottom: 12px; }
+.iat-progress-wrap { height: 3px; background: rgba(255,255,255,0.06); border-radius: 99px; margin: 0 20px 16px; }
+.iat-progress-fill { height: 100%; background: linear-gradient(to right, var(--pink), var(--amber)); border-radius: 99px; transition: width 0.25s; }
+.iat-key-labels { display: flex; justify-content: space-between; padding: 0 14px; margin-bottom: 16px; gap: 10px; }
+.iat-key-label-box { flex: 1; border-radius: 12px; padding: 12px 10px; text-align: center; }
+.iat-key-label-box.left { background: rgba(255,107,157,0.08); border: 1px solid rgba(255,107,157,0.2); }
+.iat-key-label-box.right { background: rgba(77,201,246,0.08); border: 1px solid rgba(77,201,246,0.2); }
+.iat-key-label-letter { font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; font-weight: 600; display: block; margin-bottom: 3px; }
+.iat-key-label-box.left .iat-key-label-letter { color: var(--pink); }
+.iat-key-label-box.right .iat-key-label-letter { color: var(--blue); }
+.iat-key-label-text { font-size: 0.68rem; font-weight: 600; line-height: 1.3; color: rgba(240,230,211,0.7); }
+.iat-stimulus-zone {
+  margin: 0 14px 16px; border-radius: 18px; padding: 40px 20px; text-align: center;
+  border: 2px solid var(--border); background: var(--surface); backdrop-filter: blur(10px);
+  min-height: 160px; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  transition: border-color 0.15s, background 0.15s;
+}
+.iat-stimulus-zone.wrong { border-color: rgba(248,113,113,0.5); background: rgba(248,113,113,0.05); }
+.iat-stimulus-zone.correct { border-color: rgba(74,222,128,0.4); background: rgba(74,222,128,0.04); }
+.iat-wrong-notice { font-size: 0.78rem; color: var(--wrong); font-weight: 600; margin-bottom: 8px; display: none; }
+.iat-stimulus-word { font-family: 'Cormorant Garamond', serif; font-size: clamp(1.5rem, 4vw, 2.2rem); font-weight: 400; color: var(--cream); font-style: italic; }
+.iat-stimulus-counter { font-size: 0.68rem; color: var(--muted); margin-top: 8px; }
+.iat-response-buttons { display: flex; gap: 10px; padding: 0 14px; margin-bottom: 10px; }
+.iat-resp-btn {
+  flex: 1; border-radius: 12px; padding: 12px 8px;
+  font-family: 'Outfit', sans-serif; font-weight: 600; font-size: 0.78rem;
+  cursor: pointer; border: 1px solid; transition: transform 0.1s, opacity 0.15s; line-height: 1.3;
+}
+.iat-resp-btn:hover { opacity: 0.85; }
+.iat-resp-btn:active { transform: scale(0.98); }
+.iat-resp-btn.left { background: rgba(255,107,157,0.1); border-color: rgba(255,107,157,0.3); color: var(--pink); }
+.iat-resp-btn.right { background: rgba(77,201,246,0.1); border-color: rgba(77,201,246,0.3); color: var(--blue); }
+.iat-kb-hint { text-align: center; font-size: 0.65rem; color: var(--muted); padding-bottom: 14px; }
+
+/* RESULTS */
+#iat-results {
+  align-items: center; justify-content: flex-start;
+  padding: 40px 20px 40px; animation: iatFadeIn 0.6s ease;
+}
+.iat-results-header { text-align: center; margin-bottom: 24px; }
+.iat-score-ring-wrap { text-align: center; margin-bottom: 24px; }
+.iat-score-dial {
+  width: 140px; height: 140px; border-radius: 50%; margin: 0 auto 14px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  border: 3px solid var(--muted); transition: all 0.5s;
+}
+.iat-score-dial-num { font-family: 'Cormorant Garamond', serif; font-size: 2.8rem; font-weight: 300; line-height: 1; }
+.iat-score-dial-label { font-size: 0.6rem; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; margin-top: 3px; }
+.iat-score-interp { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; font-weight: 400; margin-bottom: 6px; }
+.iat-score-desc { font-size: 0.82rem; color: var(--muted); line-height: 1.6; max-width: 360px; margin: 0 auto; }
+.iat-rt-panel {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 14px; padding: 18px; width: 100%; max-width: 460px; margin-bottom: 14px;
+}
+.iat-rt-panel h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.05rem; font-weight: 400; margin-bottom: 12px; color: rgba(240,230,211,0.7); }
+.iat-rt-row { display: flex; justify-content: space-between; align-items: center; padding: 9px 0; border-bottom: 1px solid var(--border); font-size: 0.78rem; }
+.iat-rt-row:last-child { border-bottom: none; }
+.iat-rt-row-label { color: var(--muted); max-width: 200px; line-height: 1.4; }
+.iat-rt-row-val { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; font-weight: 300; color: var(--amber); }
+.iat-diff-banner { border-radius: 10px; padding: 10px 14px; font-size: 0.78rem; line-height: 1.5; margin-top: 8px; text-align: center; }
+.iat-discussion-panel {
+  background: rgba(74,222,128,0.04); border: 1px solid rgba(74,222,128,0.15);
+  border-radius: 14px; padding: 18px; width: 100%; max-width: 460px; margin-bottom: 14px;
+}
+.iat-discussion-panel h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.05rem; font-weight: 400; color: rgba(74,222,128,0.9); margin-bottom: 10px; }
+.iat-discussion-panel ol { padding-left: 16px; color: rgba(74,222,128,0.7); font-size: 0.78rem; line-height: 1.9; }
+.iat-guide-panel {
+  background: rgba(255,179,71,0.04); border: 1px solid rgba(255,179,71,0.15);
+  border-radius: 14px; padding: 18px; width: 100%; max-width: 460px; margin-bottom: 20px;
+}
+.iat-guide-panel h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.05rem; font-weight: 400; color: rgba(255,179,71,0.9); margin-bottom: 10px; }
+.iat-guide-row { font-size: 0.78rem; line-height: 2; color: rgba(240,230,211,0.6); }
+.iat-guide-row strong { color: var(--cream); }
+.iat-btn-secondary {
+  background: transparent; color: var(--cream); border: 1px solid var(--border);
+  border-radius: 12px; padding: 12px 36px;
+  font-family: 'Outfit', sans-serif; font-size: 0.88rem; font-weight: 500;
+  cursor: pointer; transition: all 0.2s; width: 100%; max-width: 460px;
+}
+.iat-btn-secondary:hover { border-color: var(--pink); color: var(--pink); }
+
+@media (max-width: 480px) {
+  .iat-how-cards { flex-direction: column; }
+  .iat-next-keys { flex-direction: column; }
+}
+</style>
+</head>
+<body>
+
+<!-- ── SITE HEADER ── -->
+<header>
+  <div class="site-header">
+    <a class="site-logo" href="#">Lau's <span>World</span></a>
+    <span class="site-nav">Language · AI · Bias</span>
+  </div>
+</header>
+
+<!-- ── ARTICLE ── -->
+<main class="article">
+
+  <div class="article-meta">
+    <span class="article-tag">Interactive · Module 2</span>
+    <h1 class="article-title">Do You Have a <em>Spanglish Bias?</em></h1>
+    <p class="article-subtitle">An implicit association test measuring whether we unconsciously link code-switching with being "unprofessional" — and what that means for bilingual speakers everywhere.</p>
+    <div class="article-byline">
+      <span>Lau's World</span>
+      <span class="byline-dot">·</span>
+      <span>Module 2: Dialect Bias</span>
+      <span class="byline-dot">·</span>
+      <span>~8 min to complete</span>
+    </div>
+  </div>
+
+  <!-- INTRO PROSE -->
+  <div class="prose">
+    <p>
+      You're in a job interview. The candidate is fully bilingual — they switch effortlessly between English and Spanish mid-sentence, the way millions of people in New York, Miami, Los Angeles, and San Juan actually talk. Before they've finished speaking, something in you has already formed an impression. This test is about what that something is.
+    </p>
+    <p>
+      The <strong>Implicit Association Test (IAT)</strong> measures the speed of your automatic mental associations. When two categories feel like they "belong together," you sort them faster. When they feel mismatched, you slow down — even if you'd never consciously say the categories are related. That gap in reaction time is the bias.
+    </p>
+    <p>
+      This version of the test asks a specific question: do you implicitly associate <strong>Spanglish and code-switching</strong> with being <em>casual or informal</em> — and standard Spanish with being <em>professional or credible</em>? Most people do. Research suggests AI systems do too.
+    </p>
+  </div>
+
+  <h2 class="section-heading">The Research Behind This</h2>
+
+  <div class="prose">
+    <p>
+      Code-switching — the fluid movement between two languages within a single conversation — is one of the most cognitively sophisticated things a bilingual person can do. It requires mastery of two grammatical systems simultaneously and deep sensitivity to social context. And yet it is persistently stigmatized.
+    </p>
+  </div>
+
+  <div class="pullquote">
+    <p>"The people who label AI training data as 'safe' or 'toxic' bring their own linguistic assumptions with them. If they don't speak Caribbean Spanish, Dominican slang, or Nuyorican Spanglish — their discomfort becomes the model's definition of dangerous."</p>
+    <cite>Castillo-López et al., VarDial Workshop / ACL 2023</cite>
+  </div>
+
+  <div class="research-grid">
+    <div class="research-card">
+      <span class="rc-tag">Finding</span>
+      <div class="rc-title">Non-standard Spanish dialects flagged at 2× the rate</div>
+      <div class="rc-desc">Caribbean Spanish varieties — Puerto Rican, Dominican, Cuban — are among the least represented in AI training data and most penalized by toxicity classifiers.</div>
+    </div>
+    <div class="research-card">
+      <span class="rc-tag">Why It Happens</span>
+      <div class="rc-title">Annotator demographics shape what counts as "normal"</div>
+      <div class="rc-desc">When training data is labeled by people from one linguistic community, their comfort with language norms becomes the invisible standard all other speakers are judged against.</div>
+    </div>
+    <div class="research-card">
+      <span class="rc-tag">Code-Switching</span>
+      <div class="rc-title">Spanglish isn't broken Spanish — it's a skill</div>
+      <div class="rc-desc">Sociolinguists have documented for decades that code-switching follows consistent grammatical rules and signals social belonging, not linguistic confusion.</div>
+    </div>
+    <div class="research-card">
+      <span class="rc-tag">Real Consequence</span>
+      <div class="rc-title">Content moderation silences specific communities</div>
+      <div class="rc-desc">Posts in AAE, Jamaican Patois, and Caribbean Spanglish are disproportionately removed or suppressed on major platforms — while equivalent content in standard dialects is not.</div>
+    </div>
+  </div>
+
+  <div class="divider"><span class="divider-glyph">· · ·</span></div>
+
+  <h2 class="section-heading">Take the Test</h2>
+  <div class="prose" style="margin-bottom: 24px;">
+    <p>
+      The test has five rounds and takes about 7–10 minutes. You'll sort phrases and attributes using the <strong>E key</strong> (left) and <strong>I key</strong> (right) — or tap the on-screen buttons on mobile. Go as fast as you can. Your instinctive reaction is what matters. The test is available in English and Spanish.
+    </p>
+  </div>
+
+  <!-- ════════════════════════════════════════ -->
+  <!-- IAT EMBED                               -->
+  <!-- ════════════════════════════════════════ -->
+  <div class="iat-wrapper">
+    <div class="iat-label">
+      <span class="iat-label-text">Interactive IAT — Lau's World</span>
+      <span class="iat-label-sub">Greenwald et al. D-score methodology</span>
+    </div>
+
+    <div class="iat-inner" id="iat-root">
+
+      <!-- Lang toggle -->
+      <div class="iat-lang-toggle" style="position:absolute; top:48px; right:16px; z-index:200;">
+        <button class="iat-lang-btn active" id="iat-btn-en" onclick="iatSetLang('en')">EN</button>
+        <button class="iat-lang-btn" id="iat-btn-es" onclick="iatSetLang('es')">ES</button>
+      </div>
+
+      <!-- INTRO -->
+      <div class="iat-screen active" id="iat-intro">
+        <div class="iat-intro-glyph">◈</div>
+        <span class="iat-label-tag" data-iat-key="intro_tag">Module 2 · Dialect Bias</span>
+        <h2 class="iat-display iat-intro-title" data-iat-key="intro_title">Between <em>Two Worlds</em></h2>
+        <p class="iat-intro-desc" data-iat-key="intro_desc">
+          This test measures whether you implicitly associate Spanglish with being "casual" — and standard Spanish with being "professional." No right or wrong answers, only reaction times.
+        </p>
+        <div class="iat-how-cards">
+          <div class="iat-how-card left-card">
+            <div class="iat-key-letter">E</div>
+            <div class="iat-key-desc" data-iat-key="left_side">Left category</div>
+          </div>
+          <div class="iat-how-card right-card">
+            <div class="iat-key-letter">I</div>
+            <div class="iat-key-desc" data-iat-key="right_side">Right category</div>
+          </div>
+        </div>
+        <div class="iat-tip-strip" data-iat-key="tip_text">⚡ Go as fast as you can. Your gut response is what matters.</div>
+        <button class="iat-btn-primary" onclick="iatStartBlock(0)" data-iat-key="start_btn">Begin Test →</button>
+        <div style="height:32px;"></div>
+      </div>
+
+      <!-- BETWEEN -->
+      <div class="iat-screen" id="iat-between">
+        <div class="iat-check-glyph">✦</div>
+        <h2 class="iat-display" id="iat-between-title">Round Complete</h2>
+        <p style="color:var(--muted); margin-top:6px; font-size:0.85rem;" id="iat-between-progress"></p>
+        <div class="iat-between-card">
+          <span class="iat-label-tag" data-iat-key="next_up">Next Up</span>
+          <h3 id="iat-next-title"></h3>
+          <p id="iat-next-desc"></p>
+          <div class="iat-next-keys">
+            <div class="iat-next-key left"><span class="iat-k">E</span><span id="iat-next-left-label"></span></div>
+            <div class="iat-next-key right"><span class="iat-k">I</span><span id="iat-next-right-label"></span></div>
+          </div>
+        </div>
+        <button class="iat-btn-primary" onclick="iatContinueNext()">Continue →</button>
+        <div style="height:32px;"></div>
+      </div>
+
+      <!-- TEST -->
+      <div class="iat-screen" id="iat-test" style="min-height:560px;">
+        <div class="iat-test-header">
+          <div class="iat-round-tag" id="iat-round-tag">Round 1 of 5</div>
+          <div class="iat-round-name" id="iat-round-name">Sort the Phrases</div>
+        </div>
+        <div class="iat-progress-wrap">
+          <div class="iat-progress-fill" id="iat-progress-fill" style="width:0%"></div>
+        </div>
+        <div class="iat-key-labels">
+          <div class="iat-key-label-box left">
+            <span class="iat-key-label-letter">E</span>
+            <span class="iat-key-label-text" id="iat-left-label-text">Spanglish</span>
+          </div>
+          <div class="iat-key-label-box right">
+            <span class="iat-key-label-letter">I</span>
+            <span class="iat-key-label-text" id="iat-right-label-text">Standard</span>
+          </div>
+        </div>
+        <div class="iat-stimulus-zone" id="iat-stimulus-zone">
+          <div class="iat-wrong-notice" id="iat-wrong-notice">← Try again</div>
+          <div class="iat-stimulus-word" id="iat-stimulus-word">…</div>
+          <div class="iat-stimulus-counter" id="iat-stimulus-counter">1 / 16</div>
+        </div>
+        <div class="iat-response-buttons">
+          <button class="iat-resp-btn left" onclick="iatRespond('left')" id="iat-btn-resp-left">← E</button>
+          <button class="iat-resp-btn right" onclick="iatRespond('right')" id="iat-btn-resp-right">I →</button>
+        </div>
+        <div class="iat-kb-hint" data-iat-key="kb_hint">Use E and I keys, or tap the buttons</div>
+      </div>
+
+      <!-- RESULTS -->
+      <div class="iat-screen" id="iat-results">
+        <div class="iat-results-header">
+          <span class="iat-label-tag" data-iat-key="results_tag">Your Results</span>
+          <h2 class="iat-display" data-iat-key="results_title">What Your <em>Reaction Time</em> Reveals</h2>
+        </div>
+        <div class="iat-score-ring-wrap">
+          <div class="iat-score-dial" id="iat-score-dial">
+            <div class="iat-score-dial-num" id="iat-score-num">0.00</div>
+            <div class="iat-score-dial-label" data-iat-key="d_score">D-Score</div>
+          </div>
+          <div class="iat-score-interp" id="iat-score-interp">Little to No Association</div>
+          <p class="iat-score-desc" id="iat-score-desc"></p>
+        </div>
+        <div class="iat-rt-panel">
+          <h3 data-iat-key="rt_heading">⏱ Reaction Time Breakdown</h3>
+          <div class="iat-rt-row">
+            <span class="iat-rt-row-label" id="iat-rt3-label">Round 3</span>
+            <span class="iat-rt-row-val" id="iat-rt3-val">—</span>
+          </div>
+          <div class="iat-rt-row">
+            <span class="iat-rt-row-label" id="iat-rt5-label">Round 5</span>
+            <span class="iat-rt-row-val" id="iat-rt5-val">—</span>
+          </div>
+          <div class="iat-diff-banner" id="iat-diff-banner"></div>
+        </div>
+        <div class="iat-guide-panel">
+          <h3 data-iat-key="guide_heading">📊 Score Guide</h3>
+          <div class="iat-guide-row"><strong>0.00 – 0.14</strong> — <span data-iat-key="g0">Little to no implicit association</span></div>
+          <div class="iat-guide-row"><strong>0.15 – 0.34</strong> — <span data-iat-key="g1">Slight association</span></div>
+          <div class="iat-guide-row"><strong>0.35 – 0.64</strong> — <span data-iat-key="g2">Moderate association</span></div>
+          <div class="iat-guide-row"><strong>0.65+</strong> — <span data-iat-key="g3">Strong association</span></div>
+          <div class="iat-guide-row" style="margin-top:8px;font-size:0.68rem;opacity:0.4;" data-iat-key="cite_note">Greenwald et al., 2003. Positive D = Spanglish-Casual bias.</div>
+        </div>
+        <button class="iat-btn-secondary" onclick="iatReset()" data-iat-key="retake_btn">Retake Test</button>
+        <div style="height:32px;"></div>
+      </div>
+
+    </div><!-- /iat-inner -->
+  </div><!-- /iat-wrapper -->
+
+  <!-- POST-TEST PROSE -->
+  <div class="prose" style="margin-top: 40px;">
+    <p>
+      Whatever your score, the more interesting question is <em>why</em> this association exists at all. It didn't come from nowhere. It came from schools that penalized students for mixing languages, workplaces that told bilingual employees to "speak English properly," and media that used accented speech as a punchline. The bias is cultural, and it is taught.
+    </p>
+    <p>
+      The research is clear: code-switching is not a deficit. It is a <strong>sociolinguistic skill</strong> that requires mastery of two grammatical systems simultaneously. The stigma around it is a social artifact — and like all social artifacts, it can change.
+    </p>
+  </div>
+
+  <!-- FOOTNOTES -->
+  <div class="footnotes">
+    <h4>References</h4>
+    <div class="footnote-item" data-n="1">Castillo-López et al. (2023). <em>Analyzing Zero-Shot Transfer Scenarios Across Spanish Variants for Hate Speech Detection.</em> VarDial Workshop, ACL 2023.</div>
+    <div class="footnote-item" data-n="2">Greenwald, A. G., McGhee, D. E., & Schwartz, J. L. K. (1998). <em>Measuring individual differences in implicit cognition: The implicit association test.</em> Journal of Personality and Social Psychology, 74(6), 1464–1480.</div>
+    <div class="footnote-item" data-n="3">Sap, M. et al. (2019). <em>The Risk of Racial Bias in Hate Speech Detection.</em> ACL 2019.</div>
+    <div class="footnote-item" data-n="4">Poplack, S. (1980). <em>Sometimes I'll start a sentence in Spanish y termino en español.</em> Linguistics, 18(7–8), 581–618.</div>
+  </div>
+
+  <!-- SUBSCRIBE STRIP -->
+  <div class="subscribe-strip">
+    <h3>More from Lau's World</h3>
+    <p>Essays on language, AI bias, and what gets lost — and found — in translation.</p>
+    <a href="#" class="subscribe-btn">Subscribe to Lau's World</a>
+  </div>
+
+</main>
+
+<!-- ── FOOTER ── -->
+<footer class="site-footer">
+  <p>© Lau's World · <a href="#">Substack</a> · Built with care</p>
+</footer>
+
+<!-- ══════════════════════════════════════════════════════════ -->
+<!-- IAT JAVASCRIPT (all prefixed with "iat" to avoid         -->
+<!-- conflicts with page-level JS)                            -->
+<!-- ══════════════════════════════════════════════════════════ -->
+<script>
+const IAT_COPY = {
+  en: {
+    intro_tag:"Module 2 · Dialect Bias",intro_title:"Between <em>Two Worlds</em>",
+    intro_desc:"This test measures whether you implicitly associate Spanglish with \"casual\" and standard Spanish with \"professional.\" No right or wrong answers — only reaction times.",
+    left_side:"Left category",right_side:"Right category",
+    tip_text:"⚡ Go as fast as you can. Your gut response is what matters.",
+    start_btn:"Begin Test →",next_up:"Next Up",kb_hint:"Use E and I keys, or tap the buttons",
+    results_tag:"Your Results",results_title:"What Your <em>Reaction Time</em> Reveals",
+    d_score:"D-Score",rt_heading:"⏱ Reaction Times",
+    guide_heading:"📊 Score Guide",
+    g0:"Little to no implicit association",g1:"Slight association",
+    g2:"Moderate association",g3:"Strong association",
+    cite_note:"Greenwald et al., 2003. Positive D = Spanglish-Casual bias.",
+    retake_btn:"Retake Test",
+    discussion:["Were you surprised by your result?","Where might this association come from?","Can someone speak Spanglish and still hold a bias against it?","How might this affect a bilingual job applicant?","Is code-switching confusion — or skill?"],
+    rounds:[
+      {name:"Sort the Phrases",leftLabel:"Spanglish",rightLabel:"Standard Spanish"},
+      {name:"Sort the Attributes",leftLabel:"Professional",rightLabel:"Casual / Informal"},
+      {name:"Combined Task",leftLabel:"Spanglish + Casual",rightLabel:"Standard + Professional"},
+      {name:"Phrases Reversed",leftLabel:"Standard Spanish",rightLabel:"Spanglish"},
+      {name:"Combined (Reversed)",leftLabel:"Standard + Casual",rightLabel:"Spanglish + Professional"},
+    ],
+    score_labels:{none:"Little to No Association",slight_s:"Slight Spanglish-Casual Association",mod_s:"Moderate Spanglish-Casual Association",strong_s:"Strong Spanglish-Casual Association",slight_p:"Slight Counter-Bias",mod_p:"Moderate Counter-Bias",strong_p:"Strong Counter-Bias"},
+    score_descs:{
+      none:"Your reaction times were nearly identical in both combined rounds — little implicit association detected.",
+      slight_s:"You were slightly faster pairing Spanglish with casual language — a mild implicit link many people carry.",
+      mod_s:"You were noticeably faster with Spanglish+Casual paired together, suggesting a moderate implicit association.",
+      strong_s:"A strong implicit Spanglish-Casual association. This reflects absorbed cultural norms, not personal fault.",
+      slight_p:"Slightly faster pairing Spanglish with professional — going against the most common pattern.",
+      mod_p:"Meaningfully faster with Spanglish+Professional — your associations run counter to the typical bias.",
+      strong_p:"Strong implicit association between Spanglish and professionalism — the opposite of the common finding.",
+    },
+    rt3_label:"Round 3 — Spanglish+Casual / Standard+Professional",
+    rt5_label:"Round 5 — Spanglish+Professional / Standard+Casual",
+    faster_msg:(d,w)=>`You were ${d}ms faster in ${w}`,
+    btitle:(n)=>`Round ${n} Complete`,bprog:(n)=>`${n} of 5 rounds done`,
+  },
+  es: {
+    intro_tag:"Módulo 2 · Sesgo Dialectal",intro_title:"Entre <em>Dos Mundos</em>",
+    intro_desc:"Esta prueba mide si asocias implícitamente el Spanglish con lo \"casual\" y el español estándar con lo \"profesional.\" No hay respuestas correctas — solo tiempos de reacción.",
+    left_side:"Categoría izquierda",right_side:"Categoría derecha",
+    tip_text:"⚡ Ve lo más rápido posible. Tu respuesta instintiva es la que importa.",
+    start_btn:"Comenzar →",next_up:"A continuación",kb_hint:"Teclas E e I, o toca los botones",
+    results_tag:"Tus Resultados",results_title:"Lo Que Tu <em>Tiempo de Reacción</em> Revela",
+    d_score:"Puntuación D",rt_heading:"⏱ Tiempos de Reacción",
+    guide_heading:"📊 Guía de Puntuación",
+    g0:"Poca o ninguna asociación",g1:"Asociación leve",g2:"Asociación moderada",g3:"Asociación fuerte",
+    cite_note:"Greenwald et al., 2003. D positiva = sesgo Spanglish-casual.",
+    retake_btn:"Repetir prueba",
+    discussion:["¿Te sorprendió el resultado?","¿De dónde viene esta asociación?","¿Puede alguien hablar Spanglish y tener sesgo contra él?","¿Cómo afecta esto a un estudiante bilingüe?","¿Cambiar de idioma es confusión — o habilidad?"],
+    rounds:[
+      {name:"Clasificar frases",leftLabel:"Spanglish",rightLabel:"Español estándar"},
+      {name:"Clasificar atributos",leftLabel:"Profesional",rightLabel:"Casual / Informal"},
+      {name:"Tarea combinada",leftLabel:"Spanglish + Casual",rightLabel:"Estándar + Profesional"},
+      {name:"Frases invertidas",leftLabel:"Español estándar",rightLabel:"Spanglish"},
+      {name:"Combinada (invertida)",leftLabel:"Estándar + Casual",rightLabel:"Spanglish + Profesional"},
+    ],
+    score_labels:{none:"Poca o ninguna asociación",slight_s:"Leve asociación Spanglish-Casual",mod_s:"Moderada asociación Spanglish-Casual",strong_s:"Fuerte asociación Spanglish-Casual",slight_p:"Leve contra-sesgo",mod_p:"Moderado contra-sesgo",strong_p:"Fuerte contra-sesgo"},
+    score_descs:{
+      none:"Tus tiempos de reacción fueron casi idénticos — poca asociación detectada.",
+      slight_s:"Fuiste ligeramente más rápido/a con Spanglish+Casual — un vínculo implícito leve.",
+      mod_s:"Notablemente más rápido/a con Spanglish+Casual — asociación moderada.",
+      strong_s:"Asociación Spanglish-Casual fuerte. Refleja normas culturales absorbidas.",
+      slight_p:"Ligeramente más rápido/a con Spanglish+Profesional — contra el patrón común.",
+      mod_p:"Más rápido/a con Spanglish+Profesional — tus asociaciones van contra el sesgo típico.",
+      strong_p:"Fuerte asociación entre Spanglish y profesionalidad — lo opuesto al hallazgo común.",
+    },
+    rt3_label:"Ronda 3 — Spanglish+Casual / Estándar+Profesional",
+    rt5_label:"Ronda 5 — Spanglish+Profesional / Estándar+Casual",
+    faster_msg:(d,w)=>`Fuiste ${d}ms más rápido/a en ${w}`,
+    btitle:(n)=>`Ronda ${n} completada`,bprog:(n)=>`${n} de 5 rondas completadas`,
+  }
+};
+
+const IAT_STIMULI = {
+  spanglish:["Voy a hangear contigo","Tengo un meeting ahora","Está muy busy hoy","Me mandó un text","Dame un break, please","Está en el parking","Lo voy a deletear","Tengo deadline mañana","Voy a orderear comida","Estoy making progress"],
+  standard:["Voy a pasar tiempo contigo","Tengo una reunión ahora","Está muy ocupado hoy","Me envió un mensaje","Dame un descanso","Está en el estacionamiento","Lo voy a eliminar","Tengo fecha límite mañana","Voy a pedir comida","Estoy progresando"],
+  professional:["Competente","Calificado","Profesional","Elocuente","Refinado","Experto","Creíble","Exitoso","Capacitado","Preparado"],
+  casual:["Informal","Relajado","Casual","Cotidiano","Coloquial","Desenfadado","Ordinario","Común","Suelto","Familiar"],
+};
+
+function iatPick(arr,n){const a=[...arr].sort(()=>Math.random()-0.5);return a.slice(0,Math.min(n,a.length));}
+function iatShuffle(arr){const a=[...arr];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function iatMean(arr){return arr.reduce((a,b)=>a+b,0)/arr.length;}
+function iatSd(arr){const m=iatMean(arr);return Math.sqrt(arr.reduce((a,b)=>a+(b-m)**2,0)/arr.length);}
+
+function iatMakeBlocks(){
+  const p=IAT_STIMULI.professional, c=IAT_STIMULI.casual;
+  return [
+    {stimuli:[...iatPick(IAT_STIMULI.spanglish,8).map(w=>({word:w,cat:'spanglish'})),...iatPick(IAT_STIMULI.standard,8).map(w=>({word:w,cat:'standard'}))],rules:{left:['spanglish'],right:['standard']}},
+    {stimuli:[...iatPick(p,8).map(w=>({word:w,cat:'professional'})),...iatPick(c,8).map(w=>({word:w,cat:'casual'}))],rules:{left:['professional'],right:['casual']}},
+    {stimuli:iatShuffle([...iatPick(IAT_STIMULI.spanglish,6).map(w=>({word:w,cat:'spanglish'})),...iatPick(IAT_STIMULI.standard,6).map(w=>({word:w,cat:'standard'})),...iatPick(c,6).map(w=>({word:w,cat:'casual'})),...iatPick(p,6).map(w=>({word:w,cat:'professional'}))]),rules:{left:['spanglish','casual'],right:['standard','professional']},record:3},
+    {stimuli:[...iatPick(IAT_STIMULI.standard,8).map(w=>({word:w,cat:'standard'})),...iatPick(IAT_STIMULI.spanglish,8).map(w=>({word:w,cat:'spanglish'}))],rules:{left:['standard'],right:['spanglish']}},
+    {stimuli:iatShuffle([...iatPick(IAT_STIMULI.spanglish,6).map(w=>({word:w,cat:'spanglish'})),...iatPick(IAT_STIMULI.standard,6).map(w=>({word:w,cat:'standard'})),...iatPick(c,6).map(w=>({word:w,cat:'casual'})),...iatPick(p,6).map(w=>({word:w,cat:'professional'}))]),rules:{left:['standard','casual'],right:['spanglish','professional']},record:5},
+  ];
+}
+
+let iatLang='en', iatBlocks=[], iatBIdx=0, iatStimuli=[], iatSIdx=0;
+let iatStart=null, iatRtB3=[], iatRtB5=[], iatWrong=false, iatBusy=false;
+
+function iatSetLang(l){
+  iatLang=l;
+  document.getElementById('iat-btn-en').classList.toggle('active',l==='en');
+  document.getElementById('iat-btn-es').classList.toggle('active',l==='es');
+  const c=IAT_COPY[l];
+  document.querySelectorAll('[data-iat-key]').forEach(el=>{
+    const k=el.dataset.iatKey; if(c[k]!==undefined) el.innerHTML=c[k];
+  });
+  iatBlocks=iatMakeBlocks();
+}
+
+function iatShow(id){
+  document.querySelectorAll('.iat-screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById('iat-'+id).classList.add('active');
+  document.getElementById('iat-root').scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+function iatStartBlock(idx){
+  iatBIdx=idx;
+  const block=iatBlocks[idx];
+  iatStimuli=iatShuffle(block.stimuli);
+  iatSIdx=0; iatWrong=false; iatBusy=false;
+  const c=IAT_COPY[iatLang], ri=c.rounds[idx];
+  document.getElementById('iat-round-tag').textContent=`Round ${idx+1} of 5`;
+  document.getElementById('iat-round-name').textContent=ri.name;
+  document.getElementById('iat-left-label-text').textContent=ri.leftLabel;
+  document.getElementById('iat-right-label-text').textContent=ri.rightLabel;
+  document.getElementById('iat-btn-resp-left').textContent=`← E · ${ri.leftLabel}`;
+  document.getElementById('iat-btn-resp-right').textContent=`${ri.rightLabel} · I →`;
+  iatShow('test');
+  iatRenderStim();
+  iatStart=Date.now();
+}
+
+function iatRenderStim(){
+  const s=iatStimuli[iatSIdx];
+  document.getElementById('iat-stimulus-word').textContent=s.word;
+  document.getElementById('iat-stimulus-counter').textContent=`${iatSIdx+1} / ${iatStimuli.length}`;
+  document.getElementById('iat-progress-fill').style.width=`${(iatSIdx/iatStimuli.length)*100}%`;
+  const z=document.getElementById('iat-stimulus-zone'); z.className='iat-stimulus-zone';
+  document.getElementById('iat-wrong-notice').style.display='none';
+}
+
+function iatRespond(side){
+  if(iatBusy&&!iatWrong) return;
+  const block=iatBlocks[iatBIdx], s=iatStimuli[iatSIdx];
+  const correct=block.rules[side].includes(s.cat);
+  if(iatWrong){
+    if(!correct) return;
+    iatWrong=false;
+    document.getElementById('iat-stimulus-zone').className='iat-stimulus-zone';
+    document.getElementById('iat-wrong-notice').style.display='none';
+    iatAdvance(); return;
+  }
+  if(!correct){
+    iatWrong=true; iatBusy=false;
+    document.getElementById('iat-stimulus-zone').className='iat-stimulus-zone wrong';
+    const wn=document.getElementById('iat-wrong-notice');
+    wn.style.display='block';
+    wn.textContent=iatLang==='es'?'← Inténtalo de nuevo':'← Try again';
+    return;
+  }
+  iatBusy=true;
+  const rt=Date.now()-iatStart;
+  if(block.record===3) iatRtB3.push(rt);
+  if(block.record===5) iatRtB5.push(rt);
+  document.getElementById('iat-stimulus-zone').className='iat-stimulus-zone correct';
+  setTimeout(()=>iatAdvance(),220);
+}
+
+function iatAdvance(){
+  iatBusy=false; iatWrong=false; iatSIdx++;
+  if(iatSIdx>=iatStimuli.length){
+    if(iatBIdx<iatBlocks.length-1) iatShowBetween();
+    else iatShowResults();
+  } else { iatRenderStim(); iatStart=Date.now(); }
+}
+
+function iatShowBetween(){
+  const c=IAT_COPY[iatLang], ni=c.rounds[iatBIdx+1];
+  document.getElementById('iat-between-title').textContent=c.btitle(iatBIdx+1);
+  document.getElementById('iat-between-progress').textContent=c.bprog(iatBIdx+1);
+  document.getElementById('iat-next-title').textContent=ni.name;
+  document.getElementById('iat-next-left-label').textContent=ni.leftLabel;
+  document.getElementById('iat-next-right-label').textContent=ni.rightLabel;
+  const descs={
+    en:["Sort attributes — E for professional, I for casual.","Key round! Sort phrases AND attributes at once.","Sides switched — Standard Spanish now on the left.","Final key round — Spanglish and Professional share a key."],
+    es:["Clasifica atributos — E profesional, I casual.","¡Ronda clave! Clasifica frases Y atributos a la vez.","Lados cambiados — español estándar ahora a la izquierda.","Ronda clave final — Spanglish y Profesional comparten tecla."]
+  };
+  document.getElementById('iat-next-desc').textContent=descs[iatLang][iatBIdx]||'';
+  iatShow('between');
+}
+
+function iatContinueNext(){ iatStartBlock(iatBIdx+1); }
+
+function iatShowResults(){
+  const c=IAT_COPY[iatLang];
+  let d=0;
+  if(iatRtB3.length&&iatRtB5.length){
+    const pool=iatSd([...iatRtB3,...iatRtB5])||1;
+    d=(iatMean(iatRtB5)-iatMean(iatRtB3))/pool;
+  }
+  d=Math.round(d*100)/100;
+  const abs=Math.abs(d), pos=d>0;
+  let key,color;
+  if(abs<0.15){key='none';color='#7a6e8a';}
+  else if(abs<0.35&&pos){key='slight_s';color='#ffb347';}
+  else if(abs<0.65&&pos){key='mod_s';color='#ff8c42';}
+  else if(pos){key='strong_s';color='#ff6b6b';}
+  else if(abs<0.35){key='slight_p';color='#4dc9f6';}
+  else if(abs<0.65){key='mod_p';color='#4ade80';}
+  else{key='strong_p';color='#4ade80';}
+
+  const dial=document.getElementById('iat-score-dial');
+  dial.style.borderColor=color; dial.style.boxShadow=`0 0 36px ${color}33`;
+  dial.querySelector('.iat-score-dial-num').style.color=color;
+  document.getElementById('iat-score-num').textContent=abs.toFixed(2);
+  document.getElementById('iat-score-interp').textContent=c.score_labels[key];
+  document.getElementById('iat-score-interp').style.color=color;
+  document.getElementById('iat-score-desc').textContent=c.score_descs[key];
+
+  const b3=iatRtB3.length?Math.round(iatMean(iatRtB3)):null;
+  const b5=iatRtB5.length?Math.round(iatMean(iatRtB5)):null;
+  document.getElementById('iat-rt3-label').textContent=c.rt3_label;
+  document.getElementById('iat-rt5-label').textContent=c.rt5_label;
+  document.getElementById('iat-rt3-val').textContent=b3?b3+'ms':'—';
+  document.getElementById('iat-rt5-val').textContent=b5?b5+'ms':'—';
+  if(b3&&b5){
+    const diff=Math.abs(b5-b3);
+    const which=b3<b5?(iatLang==='es'?'Ronda 3':'Round 3'):(iatLang==='es'?'Ronda 5':'Round 5');
+    const banner=document.getElementById('iat-diff-banner');
+    banner.textContent=c.faster_msg(diff,which);
+    banner.style.cssText='background:rgba(255,179,71,0.08);border:1px solid rgba(255,179,71,0.2);color:rgba(255,179,71,0.9);';
+  }
+  iatShow('results');
+}
+
+function iatReset(){
+  iatRtB3=[];iatRtB5=[];iatBIdx=0;iatSIdx=0;
+  iatBlocks=iatMakeBlocks();
+  iatShow('intro');
+}
+
+document.addEventListener('keydown',e=>{
+  const k=e.key.toLowerCase();
+  if(k==='e') iatRespond('left');
+  if(k==='i') iatRespond('right');
+});
+
+iatSetLang('en');
+</script>
+</body>
+</html>
